@@ -4,6 +4,7 @@ import {
   ChevronRight,
   ExternalLink,
   Mail,
+  MapPin,
   MessageCircle,
   Phone,
   Quote,
@@ -17,7 +18,6 @@ import {
   contact,
   coverage,
   differentials,
-  mapPins,
   projects,
   services,
   stats,
@@ -189,10 +189,10 @@ function Projects() {
         <SectionTitle
           eyebrow="Portfólio"
           title="Projetos Realizados"
-          text="Galeria preparada para receber fotos reais e integração futura com banco de dados."
+          text="Serviços já executados em redes, segurança eletrônica, suporte técnico e automação comercial."
         />
       </Reveal>
-      <div className="mx-auto mt-14 grid max-w-7xl gap-5 px-5 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+      <div className="mx-auto mt-14 grid max-w-7xl gap-5 px-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 lg:px-8">
         {projects.map((project, index) => (
           <Reveal key={project.title} delay={index * 0.05}>
             <button
@@ -201,16 +201,17 @@ function Projects() {
               className="group block w-full overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition hover:-translate-y-1 hover:shadow-premium"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-brand-50">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(29,78,216,0.20),transparent_32%),linear-gradient(135deg,#ffffff,#eef6ff)]" />
-                <div className="absolute inset-6 rounded-2xl border border-brand-100 bg-white/65 p-5 backdrop-blur">
-                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-500">{project.category}</p>
-                  <div className="mt-12 h-2 rounded-full bg-brand-100" />
-                  <div className="mt-3 h-2 w-3/4 rounded-full bg-brand-100" />
-                  <div className="mt-10 grid grid-cols-3 gap-2">
-                    <span className="h-12 rounded-xl bg-white shadow-sm" />
-                    <span className="h-12 rounded-xl bg-white shadow-sm" />
-                    <span className="h-12 rounded-xl bg-white shadow-sm" />
-                  </div>
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4">
+                  <span className="inline-flex rounded-full bg-white/95 px-3 py-1 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-brand-700 shadow-sm">
+                    {project.category}
+                  </span>
                 </div>
               </div>
               <div className="p-5">
@@ -232,7 +233,7 @@ function Projects() {
             onClick={() => setSelected(null)}
           >
             <motion.div
-              className="relative w-full max-w-2xl rounded-2xl bg-white p-7 shadow-premium"
+              className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-white p-5 shadow-premium sm:p-7"
               initial={{ opacity: 0, scale: 0.96, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 14 }}
@@ -249,8 +250,12 @@ function Projects() {
               <p className="text-sm font-bold uppercase tracking-[0.22em] text-brand-500">{selected.category}</p>
               <h3 className="mt-3 text-2xl font-bold text-ink">{selected.title}</h3>
               <p className="mt-4 leading-7 text-slate-600">{selected.description}</p>
-              <div className="mt-6 rounded-2xl border border-dashed border-brand-100 bg-brand-50 p-6 text-sm font-semibold text-brand-700">
-                Espaço reservado para imagem real do projeto e dados vindos do CMS ou banco de dados.
+              <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-mist">
+                <img
+                  src={selected.image}
+                  alt={selected.title}
+                  className="max-h-[70vh] w-full object-cover"
+                />
               </div>
             </motion.div>
           </motion.div>
@@ -304,29 +309,35 @@ function Coverage() {
           </div>
         </Reveal>
         <Reveal delay={0.1}>
-          <div className="relative min-h-[420px] overflow-hidden rounded-[1.5rem] border border-slate-200 bg-mist p-6 shadow-soft">
-            <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.95),rgba(238,246,255,0.9))]" />
-            <div className="relative h-full min-h-[360px] rounded-2xl border border-white bg-white/70 p-6">
-              <div className="absolute left-[18%] top-[18%] h-24 w-24 rounded-full border border-brand-100 bg-brand-50" />
-              <div className="absolute right-[17%] top-[28%] h-32 w-32 rounded-full border border-brand-100 bg-white" />
-              <div className="absolute bottom-[16%] left-[34%] h-36 w-36 rounded-full border border-brand-100 bg-brand-50" />
-              <div className="absolute left-[27%] top-[42%] h-2 w-[44%] rotate-12 rounded-full bg-brand-100" />
-              <div className="absolute left-[34%] top-[57%] h-2 w-[35%] -rotate-12 rounded-full bg-brand-100" />
-              {mapPins.map(([Icon, label], index) => (
-                <div
-                  key={label}
-                  className="absolute rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-soft"
-                  style={{
-                    left: ['12%', '58%', '36%'][index],
-                    top: ['21%', '37%', '64%'][index],
-                  }}
-                >
-                  <div className="flex items-center gap-2 text-sm font-bold text-brand-700">
-                    <Icon className="h-4 w-4" />
-                    {label}
-                  </div>
-                </div>
-              ))}
+          <div className="relative overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-premium">
+            <div className="absolute left-5 top-5 z-10 rounded-2xl border border-slate-200 bg-white/95 px-4 py-3 shadow-soft backdrop-blur">
+              <div className="flex items-center gap-2 text-sm font-bold text-ink">
+                <MapPin className="h-4 w-4 text-brand-600" />
+                Grande Vitoria - ES
+              </div>
+              <p className="mt-1 text-xs text-slate-500">Atendimento local e sob demanda</p>
+            </div>
+            <iframe
+              title="Mapa da area de atendimento da AB Solutions Redes na Grande Vitoria"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-40.58%2C-20.55%2C-40.16%2C-20.17&layer=mapnik&marker=-20.3155%2C-40.3128"
+              className="h-[460px] w-full border-0 grayscale-[15%] saturate-[0.9]"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+            <div className="absolute bottom-5 left-5 right-5 z-10 flex flex-col gap-3 rounded-2xl border border-white/80 bg-white/95 p-4 shadow-soft backdrop-blur sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-sm font-bold text-ink">Cobertura Grande Vitoria</p>
+                <p className="mt-1 text-xs leading-5 text-slate-500">Vila Velha, Vitoria, Serra, Cariacica, Viana e Guarapari.</p>
+              </div>
+              <a
+                href="https://www.openstreetmap.org/?mlat=-20.3155&mlon=-40.3128#map=10/-20.3155/-40.3128"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-700 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-brand-800"
+              >
+                Abrir mapa
+                <ExternalLink className="h-4 w-4" />
+              </a>
             </div>
           </div>
         </Reveal>

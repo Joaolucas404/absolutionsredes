@@ -24,7 +24,6 @@ export const contact = {
   email: 'contato@absolutionsredes.com.br',
   instagram: '@absolutionsredes',
   facebook: 'AB Solutions Redes',
-  site: 'absolutionsredes.com.br',
 };
 
 export const navItems = [
@@ -79,24 +78,76 @@ export const differentials = [
 
 export const projects = [
   {
-    title: 'Rede corporativa integrada',
-    category: 'Infraestrutura',
-    description: 'Rack técnico, switches gerenciáveis e cabeamento estruturado para expansão.',
+    title: 'Rack corporativo organizado',
+    category: 'Infraestrutura de Redes',
+    image: '/assets/projects/rack-cabeamento-estruturado.jpg',
+    description: 'Organização de rack, patch panels, switches e cabeamento estruturado para operação empresarial.',
   },
   {
-    title: 'Wi-Fi de alta cobertura',
-    category: 'Wireless',
-    description: 'Access points distribuídos para ambientes comerciais com múltiplos usuários.',
+    title: 'Cabeamento estruturado em rack',
+    category: 'Cabeamento Estruturado',
+    image: '/assets/projects/rack-organizado-blue-cables.jpg',
+    description: 'Padronização visual e técnica de cabos, identificação de pontos e distribuição em rack.',
   },
   {
-    title: 'Monitoramento inteligente',
-    category: 'CFTV',
-    description: 'Câmeras, gravação, acesso remoto e pontos críticos protegidos.',
+    title: 'Switches e patch panel',
+    category: 'Redes Corporativas',
+    image: '/assets/projects/rack-switches-patch-panel.jpg',
+    description: 'Instalação e interligação de switches, patch panels e equipamentos de rede em ambiente técnico.',
   },
   {
-    title: 'Controle de acesso empresarial',
-    category: 'Segurança',
-    description: 'Entrada controlada, permissões por perfil e operação confiável.',
+    title: 'CFTV interno',
+    category: 'CFTV e Monitoramento',
+    image: '/assets/projects/cftv-interno.jpg',
+    description: 'Câmeras internas instaladas em pontos estratégicos para segurança e monitoramento contínuo.',
+  },
+  {
+    title: 'CFTV externo residencial',
+    category: 'Segurança Eletrônica',
+    image: '/assets/projects/cftv-externo.jpg',
+    description: 'Instalação de câmera externa com passagem de infraestrutura e ajuste de área de cobertura.',
+  },
+  {
+    title: 'Controle de acesso biométrico',
+    category: 'Controle de Acesso',
+    image: '/assets/projects/controle-acesso-biometria.jpg',
+    description: 'Equipamento biométrico para acesso controlado, reforçando segurança em áreas restritas.',
+  },
+  {
+    title: 'Manutenção em painel técnico',
+    category: 'Suporte Técnico',
+    image: '/assets/projects/manutencao-painel-industrial.jpg',
+    description: 'Atendimento especializado em painel com organização, diagnóstico e manutenção de conexões.',
+  },
+  {
+    title: 'Suporte em switch e equipamentos',
+    category: 'Suporte Técnico',
+    image: '/assets/projects/suporte-switch-bancada.jpg',
+    description: 'Configuração, revisão e testes de conectividade em equipamentos de rede e pontos de acesso.',
+  },
+  {
+    title: 'Cardápios digitais',
+    category: 'Soluções Comerciais',
+    image: '/assets/projects/cardapios-digitais.jpg',
+    description: 'Instalação e organização de telas comerciais para comunicação visual e operação de loja.',
+  },
+  {
+    title: 'PDV integrado em loja',
+    category: 'Automação Comercial',
+    image: '/assets/projects/pdv-integrado.jpg',
+    description: 'Integração de monitores, terminais e conectividade para operação de ponto de venda.',
+  },
+  {
+    title: 'Terminal PDV e impressora',
+    category: 'Automação Comercial',
+    image: '/assets/projects/terminal-pdv-impressora.jpg',
+    description: 'Montagem de terminal de atendimento com impressora, gaveta e sistema de operação.',
+  },
+  {
+    title: 'Rack e CFTV de loja',
+    category: 'Infraestrutura Comercial',
+    image: '/assets/projects/rack-loja-cftv.jpg',
+    description: 'Infraestrutura de rede, energia protegida e monitoramento para ambiente comercial.',
   },
 ];
 
