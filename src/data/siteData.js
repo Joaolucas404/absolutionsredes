@@ -39,31 +39,55 @@ export const services = [
     icon: Network,
     title: 'Infraestrutura de Redes',
     text: 'Projeto, instalação e organização de redes corporativas com alta disponibilidade.',
+    details:
+      'Planejamento, montagem e reorganização de redes para manter sua operação estável, segura e preparada para crescer.',
+    features: ['Projeto de rack, switches e pontos de rede', 'Organização e identificação de cabos', 'Testes de conectividade e desempenho'],
+    deliverables: ['Diagnóstico técnico', 'Instalação limpa', 'Orientação de uso'],
   },
   {
     icon: Wifi,
     title: 'Wi-Fi Empresarial e Residencial',
     text: 'Cobertura completa, roaming inteligente e performance para ambientes exigentes.',
+    details:
+      'Cobertura sem fio pensada para eliminar pontos cegos e manter boa experiência em casas, escritórios e ambientes comerciais.',
+    features: ['Mapeamento de cobertura', 'Access points e roteadores configurados', 'Rede de visitantes e segurança'],
+    deliverables: ['Melhor alcance do sinal', 'Senha e acesso organizados', 'Configuração pronta para uso'],
   },
   {
     icon: Camera,
     title: 'CFTV e Monitoramento',
     text: 'Instalação, configuração e expansão de câmeras de segurança IP e analógicas.',
+    details:
+      'Instalação e ajuste de câmeras para proteger pontos estratégicos, com acesso remoto e gravação configurada conforme o ambiente.',
+    features: ['Definição dos pontos de câmera', 'Instalação de DVR, NVR e câmeras IP', 'Acesso pelo celular e computador'],
+    deliverables: ['Monitoramento funcional', 'Imagem ajustada', 'Cliente orientado para acessar'],
   },
   {
     icon: KeyRound,
     title: 'Controle de Acesso',
     text: 'Soluções inteligentes para empresas, condomínios e áreas restritas.',
+    details:
+      'Implantação de controle de entrada e saída com biometria, tag, senha ou cartão para aumentar a segurança de áreas restritas.',
+    features: ['Leitores biométricos e controladoras', 'Cadastro de usuários e permissões', 'Ajuste para condomínios e empresas'],
+    deliverables: ['Acesso organizado', 'Mais segurança', 'Treinamento básico de operação'],
   },
   {
     icon: Wrench,
     title: 'Suporte Técnico',
     text: 'Manutenção preventiva e corretiva para reduzir paradas e aumentar a confiabilidade.',
+    details:
+      'Atendimento técnico para diagnosticar falhas, corrigir instabilidades e manter equipamentos de rede e segurança funcionando.',
+    features: ['Diagnóstico de rede e equipamentos', 'Manutenção preventiva e corretiva', 'Substituição e configuração de dispositivos'],
+    deliverables: ['Menos paradas', 'Relato do problema encontrado', 'Recomendações de melhoria'],
   },
   {
     icon: Cable,
     title: 'Cabeamento Estruturado',
     text: 'Infraestrutura organizada, documentada e preparada para crescimento.',
+    details:
+      'Passagem, organização e identificação de cabos para redes mais confiáveis, com acabamento profissional e manutenção facilitada.',
+    features: ['Passagem de cabos e pontos lógicos', 'Patch panel, rack e organizadores', 'Identificação dos pontos instalados'],
+    deliverables: ['Infraestrutura padronizada', 'Rack mais organizado', 'Base pronta para expansão'],
   },
 ];
 

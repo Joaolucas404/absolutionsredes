@@ -86,6 +86,9 @@ function Hero() {
 }
 
 function Services() {
+  const [selectedService, setSelectedService] = useState(null);
+  const SelectedIcon = selectedService?.icon;
+
   return (
     <section id="servicos" className="section bg-mist">
       <Reveal>
@@ -96,21 +99,107 @@ function Services() {
         />
       </Reveal>
       <div className="mx-auto mt-14 grid max-w-7xl gap-5 px-5 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
-        {services.map(({ icon: Icon, title, text }, index) => (
-          <Reveal key={title} delay={index * 0.04}>
-            <article className="group h-full rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand-100 hover:shadow-premium">
+        {services.map((service, index) => {
+          const { icon: Icon, title, text } = service;
+
+          return (
+            <Reveal key={title} delay={index * 0.04}>
+              <button
+                type="button"
+                onClick={() => setSelectedService(service)}
+                className="group flex h-full w-full flex-col rounded-2xl border border-slate-200 bg-white p-7 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand-100 hover:shadow-premium focus:outline-none focus:ring-4 focus:ring-brand-100"
+                aria-label={`Ver detalhes sobre ${title}`}
+              >
               <div className="grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-700 transition group-hover:bg-brand-700 group-hover:text-white">
                 <Icon className="h-6 w-6" />
               </div>
               <h3 className="mt-6 text-xl font-bold text-ink">{title}</h3>
               <p className="mt-4 leading-7 text-slate-600">{text}</p>
-              <span className="mt-6 inline-flex items-center gap-1 text-sm font-bold text-brand-500">
-                Saiba mais <ChevronRight className="h-4 w-4" />
+              <span className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-bold text-brand-500">
+                Ver detalhes <ChevronRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </span>
-            </article>
-          </Reveal>
-        ))}
+              </button>
+            </Reveal>
+          );
+        })}
       </div>
+
+      <AnimatePresence>
+        {selectedService && (
+          <motion.div
+            className="fixed inset-0 z-[80] grid place-items-center bg-slate-950/55 p-5 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedService(null)}
+          >
+            <motion.div
+              className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-6 shadow-premium sm:p-8"
+              initial={{ opacity: 0, scale: 0.96, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 14 }}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedService(null)}
+                className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-slate-200 text-slate-500 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
+                aria-label="Fechar detalhes do serviço"
+              >
+                <X className="h-5 w-5" />
+              </button>
+
+              <div className="grid h-12 w-12 place-items-center rounded-xl bg-brand-700 text-white">
+                {SelectedIcon && <SelectedIcon className="h-6 w-6" />}
+              </div>
+              <p className="mt-6 text-sm font-bold uppercase tracking-[0.22em] text-brand-500">
+                Serviço AB Solutions
+              </p>
+              <h3 className="mt-3 max-w-2xl text-2xl font-bold text-ink sm:text-3xl">{selectedService.title}</h3>
+              <p className="mt-4 leading-7 text-slate-600">{selectedService.details}</p>
+
+              <div className="mt-7 grid gap-4 md:grid-cols-2">
+                <div className="rounded-2xl border border-slate-200 bg-mist p-5">
+                  <h4 className="font-bold text-ink">O que fazemos</h4>
+                  <ul className="mt-4 grid gap-3">
+                    {selectedService.features.map((item) => (
+                      <li key={item} className="flex gap-3 text-sm leading-6 text-slate-600">
+                        <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand-500" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                  <h4 className="font-bold text-ink">Entrega para o cliente</h4>
+                  <ul className="mt-4 grid gap-3">
+                    {selectedService.deliverables.map((item) => (
+                      <li key={item} className="flex gap-3 text-sm leading-6 text-slate-600">
+                        <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand-500" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <a href={whatsappLink} target="_blank" rel="noreferrer" className="btn-primary justify-center">
+                  <MessageCircle className="h-4 w-4" />
+                  Solicitar orçamento
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setSelectedService(null)}
+                  className="btn-secondary justify-center"
+                >
+                  Voltar aos serviços
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
